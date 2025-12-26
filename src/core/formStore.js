@@ -109,6 +109,40 @@ export const useFormStore = create((set, get) => ({
       })
     ),
 
+  // v1.1.0: Set field value programmatically
+  setFieldValue: (formName, field, value, shouldDirty = true) =>
+    set(
+      produce((state) => {
+        const form = state.forms[formName];
+        if (!form) return;
+        form.values[field] = value;
+        if (shouldDirty) form.dirty[field] = true;
+      })
+    ),
+
+  // v1.1.0: Set field touched programmatically
+  setFieldTouched: (formName, field, isTouched = true) =>
+    set(
+      produce((state) => {
+        const form = state.forms[formName];
+        if (!form) return;
+        form.touched[field] = isTouched;
+      })
+    ),
+
+  // v1.1.0: Set multiple values at once
+  setValues: (formName, values, shouldDirty = true) =>
+    set(
+      produce((state) => {
+        const form = state.forms[formName];
+        if (!form) return;
+        Object.entries(values).forEach(([field, value]) => {
+          form.values[field] = value;
+          if (shouldDirty) form.dirty[field] = true;
+        });
+      })
+    ),
+
   startSubmit: (formName) =>
     set(
       produce((state) => {

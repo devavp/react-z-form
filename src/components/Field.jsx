@@ -2,7 +2,15 @@ import React, { useEffect, useRef } from "react";
 import { useFormStore } from "../core/formStore.js";
 import { useFormName } from "../core/FormContext.jsx";
 
-const Field = ({ name, initialValue, validate, children }) => {
+/**
+ * Field component with render props pattern
+ * @param {string} name - Field name
+ * @param {any} initialValue - Initial value for the field
+ * @param {function} validate - Validation function (value, allValues) => error | undefined
+ * @param {string} validateOn - When to validate: "change" | "blur" | "submit" | "all" (default: "all")
+ * @param {function} children - Render prop function
+ */
+const Field = ({ name, initialValue, validate, validateOn = "all", children }) => {
   const formName = useFormName();
 
   // -----------------------------
@@ -51,15 +59,23 @@ const Field = ({ name, initialValue, validate, children }) => {
     setFieldError(formName, name, err);
   };
 
+  // v1.1.0: Conditional validation based on validateOn prop
+  const shouldValidateOnChange = validateOn === "change" || validateOn === "all";
+  const shouldValidateOnBlur = validateOn === "blur" || validateOn === "all";
+
   const handleChange = (e) => {
     const next = e?.target ? e.target.value : e;
     updateFieldValue(formName, name, next);
-    runValidation(next);
+    if (shouldValidateOnChange) {
+      runValidation(next);
+    }
   };
 
   const handleBlur = () => {
     touchField(formName, name);
-    runValidation(value);
+    if (shouldValidateOnBlur) {
+      runValidation(value);
+    }
   };
 
   return children({

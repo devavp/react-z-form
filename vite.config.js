@@ -10,12 +10,14 @@ export default defineConfig({
       fileName: "index"
     },
     rollupOptions: {
-      external: ["react", "react-dom", "zustand"],
+      external: ["react", "react-dom", "zustand", "immer", "react/jsx-runtime"],
       output: {
         globals: {
           react: "React",
           "react-dom": "ReactDOM",
-          zustand: "zustand"
+          zustand: "zustand",
+          immer: "immer",
+          "react/jsx-runtime": "jsxRuntime"
         }
       }
     }

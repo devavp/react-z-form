@@ -15,3 +15,6 @@ export { useFormState } from "./hooks/useFormState.js";
 // Components
 export { default as Field } from "./components/Field.jsx";
 export { default as FormSpy } from "./components/FormSpy.jsx";
+
+// v1.1.0: Validation adapters
+export { zodField, zodForm, zodValidate, zodParse } from "./validation/zodAdapter.js";
