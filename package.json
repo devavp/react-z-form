@@ -1,0 +1,60 @@
+{
+    "name": "react-z-form",
+    "version": "1.0.2",
+    "description": "Lightweight, high-performance React form library powered by Zustand. Zero re-renders, React 18 safe, TypeScript support. Alternative to Formik and React Hook Form.",
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "type": "module",
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "preview": "vite preview"
+    },
+    "keywords": [
+        "react",
+        "form",
+        "forms",
+        "zustand",
+        "react-form",
+        "form-library",
+        "form-validation",
+        "react-forms",
+        "form-state",
+        "react-hook-form-alternative",
+        "formik-alternative",
+        "typescript",
+        "react18",
+        "state-management",
+        "validation",
+        "input",
+        "form-builder",
+        "react-component"
+    ],
+    "author": "devanath",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/devavp/react-z-form.git"
+    },
+    "homepage": "https://github.com/devavp/react-z-form#readme",
+    "bugs": {
+        "url": "https://github.com/devavp/react-z-form/issues"
+    },
+    "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0",
+        "zustand": ">=4.0.0",
+        "immer": ">=9.0.0"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-react": "^4.0.0",
+        "vite": "^6.0.0",
+        "zustand": "^5.0.0",
+        "immer": "^10.0.0"
+    }
+}
